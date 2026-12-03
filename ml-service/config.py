@@ -7,7 +7,8 @@ import os
 MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017/hiremate")
 
 # MLflow
-MLFLOW_TRACKING_URI = os.getenv("MLFLOW_TRACKING_URI", "file:///app/mlruns")
+_DEFAULT_MLFLOW_DB = os.path.abspath(os.path.join(os.path.dirname(__file__), "mlflow.db")).replace(os.sep, "/")
+MLFLOW_TRACKING_URI = os.getenv("MLFLOW_TRACKING_URI", f"sqlite:///{_DEFAULT_MLFLOW_DB}")
 
 # Server
 ML_SERVICE_PORT = int(os.getenv("ML_SERVICE_PORT", "8000"))

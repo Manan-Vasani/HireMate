@@ -117,9 +117,9 @@ router.post("/start", protect, async (req: Request, res: Response): Promise<void
     // Enforce unique session name per user
     const trimmedName = (sessionName || "").trim();
     if (trimmedName) {
-      const nameRegex = /^(?=.*[a-zA-Z])[a-zA-Z0-9\s&.,()\-\/]{2,100}$/;
+      const nameRegex = /^(?=.*[a-zA-Z])[a-zA-Z0-9\s&.,()+\u2013\-_'#:\/]{2,100}$/;
       if (!nameRegex.test(trimmedName)) {
-        res.status(400).json({ success: false, message: "Session name must contain at least one letter." });
+        res.status(400).json({ success: false, message: "Session name must be 2–100 characters and contain at least one letter." });
         return;
       }
       const norm = trimmedName.toLowerCase();

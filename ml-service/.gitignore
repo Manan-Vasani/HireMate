@@ -5,6 +5,7 @@ venv/
 .env
 models/saved/
 mlruns/
+mlflow.db
 *.egg-info/
 dist/
 build/

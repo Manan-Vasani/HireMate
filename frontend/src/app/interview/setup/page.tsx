@@ -605,9 +605,9 @@ export default function SetupPage() {
     }
 
     if (sessionName.trim()) {
-      const nameRegex = /^(?=.*[a-zA-Z])[a-zA-Z0-9\s&.,()\-\/]{2,100}$/;
+      const nameRegex = /^(?=.*[a-zA-Z])[a-zA-Z0-9\s&.,()+\u2013\-_'#:\/]{2,100}$/;
       if (!nameRegex.test(sessionName.trim())) {
-        toast.error("Session name must contain at least one letter.");
+        toast.error("Session name must be 2–100 characters and contain at least one letter.");
         return;
       }
     }
